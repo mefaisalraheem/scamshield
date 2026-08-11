@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScamShield — Is this message trying to scam me?</title>
+    <meta name="description" content="Paste suspicious messages, emails, or URLs to detect scam warning signs instantly." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="nav-icon">🛡️</span>
+                <span class="nav-title">Scam<span class="highlight">Shield</span></span>
+            </div>
+            <div class="nav-tagline">Is this message trying to scam me?</div>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Paste suspicious content &amp; get an instant risk analysis</h1>
+            <p class="hero-sub">
+                Enter a text message, email, job offer, or URL. We'll highlight warning signs and give a risk score.
+            </p>
+        </section>
+
+        <!-- Input Area -->
+        <section class="input-section" id="inputSection">
+            <div class="input-card">
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="text" id="tabText">
+                        📝 Message / Email
+                    </button>
+                    <button class="tab-btn" data-tab="url" id="tabUrl">
+                        🔗 URL
+                    </button>
+                </div>
+
+                <div class="input-panel active" id="panelText">
+                    <textarea
+                        id="messageInput"
+                        placeholder="Paste suspicious SMS, WhatsApp message, email, or job offer here…"
+                        rows="6"
+                    ></textarea>
+                </div>
+
+                <div class="input-panel" id="panelUrl">
+                    <input
+                        type="url"
+                        id="urlInput"
+                        placeholder="https://suspicious-link.com/claim-prize"
+                    />
+                </div>
+
+                <div class="input-actions">
+                    <button class="btn-primary" id="analyzeBtn">
+                        <span class="btn-icon">🔍</span> Analyze
+                    </button>
+                    <button class="btn-secondary" id="clearBtn">Clear</button>
+                </div>
+
+                <div class="input-hint">
+                    <span>⚡</span> No data is stored. All analysis happens in your browser.
+                </div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="result-card">
+                <!-- Risk Score -->
+                <div class="result-score">
+                    <div class="score-ring" id="scoreRing">
+                        <div class="score-number" id="scoreNumber">0</div>
+                        <div class="score-label">Risk Score</div>
+                    </div>
+                    <div class="score-verdict" id="scoreVerdict">
+                        <span class="verdict-badge" id="verdictBadge">—</span>
+                        <p class="verdict-desc" id="verdictDesc"></p>
+                    </div>
+                </div>
+
+                <!-- Warning Signs -->
+                <div class="result-section">
+                    <h3>⚠️ Warning Signs Detected</h3>
+                    <div class="warning-list" id="warningList"></div>
+                    <div class="warning-list empty" id="warningEmpty">
+                        <span>✅</span> No obvious warning signs detected. Stay vigilant!
+                    </div>
+                </div>
+
+                <!-- Highlighted Text -->
+                <div class="result-section">
+                    <h3>📌 Suspicious Highlights</h3>
+                    <div class="highlighted-content" id="highlightedContent">
+                        <p class="placeholder-text">Analysis results will appear here…</p>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="result-section">
+                    <h3>🎯 Safer Next Actions</h3>
+                    <ul class="recommendations" id="recommendations"></ul>
+                </div>
+
+                <!-- Feedback -->
+                <div class="result-feedback">
+                    <p>Was this analysis helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="feedback-btn" data-value="yes">👍 Yes</button>
+                        <button class="feedback-btn" data-value="no">👎 No</button>
+                    </div>
+                    <span class="feedback-thanks" id="feedbackThanks" style="display: none;">
+                        Thanks for your feedback!
+                    </span>
+                </div>
+
+                <!-- Reset -->
+                <div class="result-actions">
+                    <button class="btn-secondary" id="resetBtn">🔍 Analyze Another</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples -->
+        <section class="examples-section" id="examplesSection">
+            <h2>📋 Try an example</h2>
+            <div class="examples-grid">
+                <button class="example-btn" data-example="phishing">
+                    Phishing Email
+                </button>
+                <button class="example-btn" data-example="job">
+                    Fake Job Offer
+                </button>
+                <button class="example-btn" data-example="prize">
+                    Prize Scam
+                </button>
+                <button class="example-btn" data-example="bank">
+                    Bank Alert
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                <strong>ScamShield</strong> — AI-powered scam detection.
+                <br />
+                Always verify official sources. This tool provides guidance, not guarantees.
+            </p>
+            <p class="footer-meta">
+                Built with ❤️ · Open Source · v1.0.0
+            </p>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/detector.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

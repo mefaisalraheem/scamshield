@@ -1,0 +1,89 @@
+# ============================================================
+# .gitignore for ScamShield
+# ============================================================
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+out/
+*.min.js
+*.min.css
+
+# Dependency directories
+node_modules/
+bower_components/
+jspm_packages/
+
+# IDE specific
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swo
+*.user
+*.userosscache
+*.vspscc
+*.vssscc
+*.vcxproj.filters
+*.vcxproj.user
+
+# Backup files
+*.backup
+*.old
+*.orig
+
+# Temporary files
+tmp/
+temp/
+*.temp
+
+# Local config
+config.local.json
+settings.local.js
+
+# Deployment files
+*.deploy
+*.publish
+
+# Mac metadata
+*.localized
+
+# Windows metadata
+Thumbs.db
+desktop.ini
+
+# Linux metadata
+.directory
+
+*~
